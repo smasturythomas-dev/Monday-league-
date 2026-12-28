@@ -65,17 +65,18 @@ export default function App() {
   }, [refresh]);
 
   useEffect(() => {
-    if (!supabase) return;
+    const client = supabase;
+    if (!client) return;
     let alive = true;
     const loadDraft = async () => {
-      const { data, error } = await supabase.functions.invoke("trial-draft", { body: { action: "state" } });
+      const { data, error } = await client.functions.invoke("trial-draft", { body: { action: "state" } });
       if (!error && alive) setDraftSession(data?.session ?? null);
     };
     void loadDraft();
-    const channel = supabase.channel("monday-league-draft")
+    const channel = client.channel("monday-league-draft")
       .on("postgres_changes", { event: "*", schema: "public", table: "draft_sessions" }, () => { void loadDraft(); })
       .subscribe();
-    return () => { alive = false; void supabase?.removeChannel(channel); };
+    return () => { alive = false; void client.removeChannel(channel); };
   }, []);
 
   async function startTrialDraft() {

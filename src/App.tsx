@@ -191,7 +191,7 @@ export default function App() {
           const remaining = pool.filter((p: any) => !picks.some((x: any) => x.player_id === p.id));
           const teamOne = picks.filter((x: any) => x.team === 1).map((x: any) => pool.find((p: any) => p.id === x.player_id)).filter(Boolean);
           const teamTwo = picks.filter((x: any) => x.team === 2).map((x: any) => pool.find((p: any) => p.id === x.player_id)).filter(Boolean);
-          const nextTeam = picks.length === 2 ? 1 : (picks.length % 2 === 1 ? 2 : 1);
+          const nextTeam = picks.length === 2 ? 1 : picks.length === 3 || picks.length === 4 ? 2 : (picks.length % 2 === 1 ? 1 : 2);
           return <div className="draft-live">
             <div className="captains"><div><small>CAPTAIN 1 · FIRST PICK</small><b>{one?.nickname}</b></div><div><small>CAPTAIN 2 · SECOND PICK</small><b>{two?.nickname}</b></div></div>
             <div className="draft-teams"><div><h3>TEAM 1</h3>{teamOne.map((p: any) => <p key={p.id}>{p.nickname}</p>)}</div><div><h3>TEAM 2</h3>{teamTwo.map((p: any) => <p key={p.id}>{p.nickname}</p>)}</div></div>

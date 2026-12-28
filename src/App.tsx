@@ -21,6 +21,12 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [notice, setNotice] = useState<{ kind: "success" | "error"; text: string } | null>(null);
+  const [adminPin, setAdminPin] = useState("");
+  const [extraNames, setExtraNames] = useState("");
+  const [draftSession, setDraftSession] = useState<any>(null);
+  const [draftBusy, setDraftBusy] = useState(false);
+  const [draftNotice, setDraftNotice] = useState("");
+
 
   const refresh = useCallback(async () => {
     if (!supabase) return;
@@ -57,6 +63,40 @@ export default function App() {
 
     return () => { alive = false; void supabase?.removeChannel(channel); };
   }, [refresh]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let alive = true;
+    const loadDraft = async () => {
+      const { data, error } = await supabase.functions.invoke("trial-draft", { body: { action: "state" } });
+      if (!error && alive) setDraftSession(data?.session ?? null);
+    };
+    void loadDraft();
+    const channel = supabase.channel("monday-league-draft")
+      .on("postgres_changes", { event: "*", schema: "public", table: "draft_sessions" }, () => { void loadDraft(); })
+      .subscribe();
+    return () => { alive = false; void supabase?.removeChannel(channel); };
+  }, []);
+
+  async function startTrialDraft() {
+    if (!supabase) return;
+    setDraftBusy(true); setDraftNotice("");
+    const { data, error } = await supabase.functions.invoke("trial-draft", {
+      body: { action: "start", pin: adminPin, extraNames: extraNames.split("\\n").map(x => x.trim()).filter(Boolean) }
+    });
+    if (error || data?.error) setDraftNotice(data?.error || error?.message || "Could not start the draft.");
+    else { setDraftSession(data.session); setDraftNotice("Draft started. Captains were selected at random."); }
+    setDraftBusy(false);
+  }
+
+  async function makeDraftPick(playerId: string) {
+    if (!supabase) return;
+    setDraftBusy(true); setDraftNotice("");
+    const { data, error } = await supabase.functions.invoke("trial-draft", { body: { action: "pick", pin: adminPin, playerId } });
+    if (error || data?.error) setDraftNotice(data?.error || error?.message || "Could not save this pick.");
+    else { setDraftSession(data.session); setDraftNotice("Pick saved."); }
+    setDraftBusy(false);
+  }
 
   const spots = season ? Math.max(0, season.max_players - players.length) : 0;
   const open = season?.status === "registration_open" && spots > 0;
@@ -133,6 +173,33 @@ export default function App() {
           </section>
         </>
       )}
+      <section className="panel draft-panel">
+        <div className="section-kicker">04 / TRIAL MODE</div>
+        <h2>Start the team draft.</h2>
+        <p className="muted">Trial mode: tap IN is not scheduled yet, so registered players are used as the available pool. Start manually when enough players have joined.</p>
+        <label htmlFor="admin-pin">TOMZ ADMIN PIN</label>
+        <input id="admin-pin" className="admin-input" type="password" inputMode="numeric" value={adminPin} onChange={e => setAdminPin(e.target.value)} placeholder="Admin PIN" />
+        <label htmlFor="extra-names" className="extra-label">EXTRA PLAYERS (ONE NAME PER LINE, OPTIONAL)</label>
+        <textarea id="extra-names" className="admin-textarea" value={extraNames} onChange={e => setExtraNames(e.target.value)} placeholder={"Add names if you need to reach 13 players"} />
+        <button className="submit" type="button" disabled={draftBusy || !adminPin} onClick={startTrialDraft}>{draftBusy ? "PLEASE WAIT…" : "START RANDOM CAPTAINS & DRAFT"}</button>
+        {draftNotice && <div className="notice">{draftNotice}</div>}
+        {draftSession && (() => {
+          const pool = draftSession.participants || [];
+          const picks = draftSession.picks || [];
+          const one = pool.find((p: any) => p.id === draftSession.captain_one_id);
+          const two = pool.find((p: any) => p.id === draftSession.captain_two_id);
+          const remaining = pool.filter((p: any) => !picks.some((x: any) => x.player_id === p.id));
+          const teamOne = picks.filter((x: any) => x.team === 1).map((x: any) => pool.find((p: any) => p.id === x.player_id)).filter(Boolean);
+          const teamTwo = picks.filter((x: any) => x.team === 2).map((x: any) => pool.find((p: any) => p.id === x.player_id)).filter(Boolean);
+          const nextTeam = picks.length === 2 ? 1 : (picks.length % 2 === 1 ? 2 : 1);
+          return <div className="draft-live">
+            <div className="captains"><div><small>CAPTAIN 1 · FIRST PICK</small><b>{one?.nickname}</b></div><div><small>CAPTAIN 2 · SECOND PICK</small><b>{two?.nickname}</b></div></div>
+            <div className="draft-teams"><div><h3>TEAM 1</h3>{teamOne.map((p: any) => <p key={p.id}>{p.nickname}</p>)}</div><div><h3>TEAM 2</h3>{teamTwo.map((p: any) => <p key={p.id}>{p.nickname}</p>)}</div></div>
+            <div className="draft-turn">NEXT PICK: TEAM {nextTeam} {draftSession.status === "complete" ? "· DRAFT COMPLETE" : ""}</div>
+            {draftSession.status !== "complete" && <div className="available-picks"><b>AVAILABLE PLAYERS</b>{remaining.map((p: any) => <button key={p.id} type="button" disabled={draftBusy || !adminPin} onClick={() => makeDraftPick(p.id)}>{p.nickname} <span>→ TEAM {nextTeam}</span></button>)}</div>}
+          </div>;
+        })()}
+      </section>
       <section className="panel rules-panel">
         <div className="section-kicker">03 / LEAGUE RULES</div>
         <h2>How points work.</h2>

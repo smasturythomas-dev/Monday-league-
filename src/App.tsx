@@ -26,6 +26,10 @@ export default function App() {
   const [draftSession, setDraftSession] = useState<any>(null);
   const [draftBusy, setDraftBusy] = useState(false);
   const [draftNotice, setDraftNotice] = useState("");
+  const [showScoring, setShowScoring] = useState(false);
+  const [scoreOne, setScoreOne] = useState(0);
+  const [scoreTwo, setScoreTwo] = useState(0);
+  const [playerStats, setPlayerStats] = useState<Record<string, { goals: number; assists: number; position: Player["position"] }>>({});
 
 
   const refresh = useCallback(async () => {
@@ -193,11 +197,43 @@ export default function App() {
           const teamOne = picks.filter((x: any) => x.team === 1).map((x: any) => pool.find((p: any) => p.id === x.player_id)).filter(Boolean);
           const teamTwo = picks.filter((x: any) => x.team === 2).map((x: any) => pool.find((p: any) => p.id === x.player_id)).filter(Boolean);
           const nextTeam = picks.length === 2 ? 1 : picks.length === 3 || picks.length === 4 ? 2 : (picks.length % 2 === 1 ? 1 : 2);
+          if (showScoring && draftSession.status === "complete") {
+            const allPlayers = [...teamOne.map((p: any) => ({ ...p, team: 1 })), ...teamTwo.map((p: any) => ({ ...p, team: 2 }))];
+            const outcome = scoreOne > scoreTwo ? 1 : scoreTwo > scoreOne ? 2 : 0;
+            const setStat = (id: string, field: "goals" | "assists" | "position", value: number | Player["position"]) => {
+              setPlayerStats(prev => ({ ...prev, [id]: { goals: 0, assists: 0, position: "MF", ...prev[id], [field]: value } }));
+            };
+            return <div className="scoring-screen">
+              <div className="scoring-top"><div><div className="section-kicker">TRIAL MODE / LIVE MATCH</div><h3>Record the match.</h3></div><span className="trial-pill">NOT SAVED</span></div>
+              <p className="muted">Preview only — enter the score and player stats to test the scoring layout. Nothing here changes the official league table.</p>
+              <div className="scoreboard">
+                <div className="score-team"><b>TEAM 1</b><strong>{scoreOne}</strong><input aria-label="Team 1 goals" type="number" min="0" value={scoreOne} onChange={e => setScoreOne(Math.max(0, Number(e.target.value)))} /></div>
+                <div className="score-vs">VS</div>
+                <div className="score-team"><b>TEAM 2</b><strong>{scoreTwo}</strong><input aria-label="Team 2 goals" type="number" min="0" value={scoreTwo} onChange={e => setScoreTwo(Math.max(0, Number(e.target.value)))} /></div>
+              </div>
+              <div className="match-result">{outcome === 0 ? "DRAW — 1 BASE POINT EACH" : "TEAM " + outcome + " WIN — 3 BASE POINTS"}</div>
+              <div className="stat-entry-list">
+                {allPlayers.map((p: any) => {
+                  const st = playerStats[p.id] || { goals: 0, assists: 0, position: p.position || "MF" };
+                  return <div className="stat-entry" key={p.id}>
+                    <div className="stat-player"><span>{p.nickname}</span><small>TEAM {p.team}</small></div>
+                    <select aria-label={p.nickname + " position"} value={st.position} onChange={e => setStat(p.id, "position", e.target.value as Player["position"])}>
+                      {positions.map(pos => <option key={pos.code} value={pos.code}>{pos.code}</option>)}
+                    </select>
+                    <label>GOALS<input type="number" min="0" value={st.goals} onChange={e => setStat(p.id, "goals", Math.max(0, Number(e.target.value)))}/></label>
+                    <label>ASSISTS<input type="number" min="0" value={st.assists} onChange={e => setStat(p.id, "assists", Math.max(0, Number(e.target.value)))}/></label>
+                  </div>;
+                })}
+              </div>
+              <div className="scoring-actions"><button type="button" className="secondary-action" onClick={() => setShowScoring(false)}>BACK TO TEAMS</button><span>Trial preview · no points are saved</span></div>
+            </div>;
+          }
           return <div className="draft-live">
             <div className="captains"><div><small>CAPTAIN 1 · FIRST PICK</small><b>{one?.nickname}</b></div><div><small>CAPTAIN 2 · SECOND PICK</small><b>{two?.nickname}</b></div></div>
             <div className="draft-teams"><div><h3>TEAM 1</h3>{teamOne.map((p: any) => <p key={p.id}>{p.nickname}</p>)}</div><div><h3>TEAM 2</h3>{teamTwo.map((p: any) => <p key={p.id}>{p.nickname}</p>)}</div></div>
             <div className="draft-turn">NEXT PICK: TEAM {nextTeam} {draftSession.status === "complete" ? "· DRAFT COMPLETE" : ""}</div>
             {draftSession.status !== "complete" && <div className="available-picks"><b>AVAILABLE PLAYERS</b>{remaining.map((p: any) => <button key={p.id} type="button" disabled={draftBusy || !adminPin} onClick={() => makeDraftPick(p.id)}>{p.nickname} <span>→ TEAM {nextTeam}</span></button>)}</div>}
+            {draftSession.status === "complete" && <button className="submit start-match-trial" type="button" onClick={() => { setScoreOne(0); setScoreTwo(0); setPlayerStats({}); setShowScoring(true); }}>START MATCH · OPEN SCORING PAGE (TRIAL)</button>}
           </div>;
         })()}
       </section>

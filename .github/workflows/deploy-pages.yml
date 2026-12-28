@@ -30,7 +30,7 @@ jobs:
         run: npm run build
         env:
           VITE_SUPABASE_URL: https://uypfbkeusmhytpjznarx.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_3m2QVAICP7ncJ_4o8bbOTA_g_jBjwR
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_3m2QVAICP7ncJ_4o8bbOTA_g_jbRjwR
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

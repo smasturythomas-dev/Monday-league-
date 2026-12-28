@@ -1,4 +1,5 @@
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { Activity, CheckCircle2, CircleAlert, ShieldCheck, Users } from "lucide-react";
 import { hasSupabaseConfig, supabase } from "./supabase";
 

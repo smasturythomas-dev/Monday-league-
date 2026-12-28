@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#f2f5f1;background:#090d0b;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}html{background:#090d0b}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 85% 0%,#17251b 0,transparent 35%),#090d0b}button,input{font:inherit}
+.shell{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26312a}
+.brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:1.7px}
+.brand-mark{width:30px;height:30px;display:grid;place-items:center;background:#b6f36b;color:#10170d;border-radius:9px}
+.live{font-size:9px;letter-spacing:1.2px;color:#a9b6a9;font-weight:800}.live i,.roster-foot i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b6f36b;margin-right:7px;box-shadow:0 0 12px #b6f36b}
+.hero{padding:42px 0 23px}.eyebrow,.section-kicker{font-size:9px;letter-spacing:1.8px;font-weight:800;color:#b6f36b}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(54px,14vw,78px);line-height:.87;letter-spacing:-1.5px;text-transform:uppercase;margin:16px 0}
+.hero h1 span{color:#b6f36b}.intro,.muted{color:#a3aea4;line-height:1.6;font-size:12px;max-width:510px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.stat-card,.panel{background:#111813;border:1px solid #27342b;border-radius:13px}
+.stat-card{padding:14px 13px}.stat-label{display:flex;align-items:center;gap:6px;color:#a8b4a9;font-size:9px;letter-spacing:1px;font-weight:800}
+.stat-value{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;margin:6px 0 4px}
+.stat-value small{font:600 15px 'DM Sans';color:#829084}.progress{height:4px;background:#28332b;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:#b6f36b;border-radius:10px}.stat-foot{font-size:10px;color:#b6f36b;margin-top:7px}
+.content-grid{display:flex;flex-direction:column;gap:12px}.panel{padding:18px}.panel h2{font-family:'Barlow Condensed',sans-serif;font-size:32px;text-transform:uppercase;letter-spacing:.3px;margin:7px 0 2px}
+.register .muted{font-size:11px;margin:0 0 20px}.panel label{display:block;font-size:9px;font-weight:800;letter-spacing:1.2px;color:#b8c3b9;margin-bottom:8px}
+.register input{width:100%;padding:14px;background:#0b100d;border:1px solid #344137;border-radius:9px;color:white;outline:none;font-size:16px}
+.register input:focus{border-color:#b6f36b}.register input::placeholder{color:#647166}
+.field-head{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.field-head span{font-size:8px;color:#748176;letter-spacing:.8px}
+.positions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.position{min-height:88px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:9px 8px;background:#0b100d;border:1px solid #303d33;border-radius:9px;color:#e8eee8;cursor:pointer;text-align:left}
+.position b{font-family:'Barlow Condensed';font-size:23px}.position span{font-size:9px;font-weight:700}.position small{font-size:8px;color:#7e8a80}
+.position.selected{border-color:#b6f36b;background:#182218;box-shadow:inset 0 0 0 1px #b6f36b}
+.submit{width:100%;min-height:49px;margin-top:17px;padding:14px;border:0;border-radius:9px;background:#b6f36b;color:#10170d;font-size:10px;font-weight:900;letter-spacing:1.2px;cursor:pointer}
+.submit:disabled{opacity:.45;cursor:not-allowed}.secure{display:flex;align-items:center;gap:6px;color:#77847a;font-size:9px;line-height:1.5;margin-top:12px}
+.notice{display:flex;align-items:center;gap:8px;padding:11px;border-radius:8px;margin-top:12px;font-size:11px}.notice.success{background:#17291b;color:#b6f36b}.notice.error{background:#2b1a18;color:#ff9c8e}
+.roster-head{display:flex;align-items:center;justify-content:space-between}.count{font-size:10px;font-weight:800;color:#b6f36b;background:#1a281b;padding:8px 10px;border-radius:7px}
+.roster-list{margin-top:12px;max-height:310px;overflow:auto}.player-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #263129}
+.number{font-family:'Barlow Condensed';font-size:15px;color:#718073;width:20px}.player-name{font-size:12px;font-weight:700;flex:1;overflow-wrap:anywhere}
+.tag{font-size:8px;font-weight:900;letter-spacing:1px;padding:6px 8px;border-radius:5px;background:#1d2920;color:#b6f36b}
+.tag.st{color:#ffb56b;background:#302319}.tag.mf{color:#8dd4ff;background:#172832}.tag.df{color:#b6f36b}.tag.gk{color:#d3b3ff;background:#281f34}
+.empty{padding:34px 0;text-align:center;color:#758176;font-size:11px}
+.roster-foot{display:flex;justify-content:space-between;border-top:1px solid #263129;padding-top:13px;margin-top:4px;color:#879488;font-size:9px}
+.roster-foot span:first-child{color:#b6f36b;font-weight:800;letter-spacing:.8px}
+footer{padding:25px 0 20px;text-align:center;color:#657166;font-size:8px;font-weight:800;letter-spacing:1.7px}footer span{color:#b6f36b;margin:0 7px}.loading{padding:30px;color:#aab6ab}
+@media(min-width:760px){
+ .shell{padding:0 28px}.topbar{height:78px}.hero{padding:68px 0 38px}.hero h1{font-size:clamp(72px,9vw,104px);letter-spacing:-2px}
+ .intro,.muted{font-size:14px}.stats{gap:14px;margin-bottom:16px}.stat-card{padding:19px 22px}.stat-label{font-size:10px;letter-spacing:1.4px}.stat-value{font-size:48px}.stat-value small{font-size:18px}.stat-foot{font-size:12px}
+ .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:25px}.panel h2{font-size:36px}.register .muted{font-size:12px;margin-bottom:24px}.panel label{font-size:10px}.field-head{margin-top:23px}.positions{gap:8px}.position{min-height:unset;padding:12px 9px}.position b{font-size:24px}.position span{font-size:10px}.position small{font-size:9px}.submit{margin-top:20px}.roster-list{max-height:none;min-height:248px}.player-row{padding:11px 0}.player-name{font-size:13px}.tag{font-size:9px}.empty{padding:52px 0}
+}

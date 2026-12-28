@@ -133,6 +133,28 @@ export default function App() {
           </section>
         </>
       )}
+      <section className="panel rules-panel">
+        <div className="section-kicker">03 / LEAGUE RULES</div>
+        <h2>How points work.</h2>
+        <div className="rules-grid">
+          <div className="rule-block">
+            <h3>BASE POINTS</h3>
+            <p><b>Win</b> 3 pts <span>·</span> <b>Draw</b> 1 pt <span>·</span> <b>Loss</b> 0 pts</p>
+          </div>
+          <div className="rule-block">
+            <h3>POSITION BONUS — WIN ONLY</h3>
+            <p><b>ST:</b> +1 per goal · <b>MF:</b> +1 per assist</p>
+            <p><b>DF / GK:</b> clean sheet +3 · 1 conceded +2 · 2 conceded +1 · 3+ conceded +0</p>
+            <small>Position bonuses are awarded only when the player's team wins.</small>
+          </div>
+          <div className="rule-block">
+            <h3>ABSENCE BENEFIT</h3>
+            <p>For every match-week missed, the player gets a <b>×1.5 points multiplier</b> for one match-week after returning.</p>
+            <small>The multiplier applies to the full points earned that week, including position bonuses. It is used for the same number of weeks as the player missed.</small>
+            <p className="example">Example: Miss 2 weeks → first 2 weeks after return, 10 points become 15; 5 points become 7.5.</p>
+          </div>
+        </div>
+      </section>
       <footer>MONDAY LEAGUE <span>·</span> PLAY FAIR. PLAY TO WIN.</footer>
     </main>
   );
